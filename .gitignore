@@ -1,0 +1,5 @@
+__pycache__/
+profiles/
+.python-version
+
+MEET_WORKER/__pycache__/
