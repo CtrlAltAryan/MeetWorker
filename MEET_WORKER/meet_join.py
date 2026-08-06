@@ -25,9 +25,10 @@ def ensure_camera_off(page):
 
 def join_meeting(page):
     """Click the Join button."""
-    join_button = page.get_by_role(
-        "button",
-        name="Ask to join"
+
+    join_button = (
+        page.get_by_role("button", name="Ask to join")
+        .or_(page.get_by_role("button", name="Join now without camera"))
     )
 
     join_button.wait_for(state="visible")

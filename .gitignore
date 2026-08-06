@@ -1,5 +1,10 @@
 __pycache__/
 profiles/
 .python-version
-
-MEET_WORKER/__pycache__/
+.venv/
+venv/
+env/
+.env
+.env.*
+.vscode/
+.vscode
