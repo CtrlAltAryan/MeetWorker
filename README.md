@@ -55,10 +55,11 @@ Edit `config.py` to set your preferences:
 
 ```python
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")  # Required
-MEET_CODE = "your-meet-code"                   # Google Meet code (e.g., "abc-defg-hij")
 PROFILE_PATH = "./profiles/google"              # Browser profile directory
 DEVICE_TYPE = "cpu"                             # Use "cuda" for GPU acceleration
 ```
+
+The Google Meet code will be requested at runtime when you start the bot.
 
 ## Setup
 
@@ -77,17 +78,19 @@ This will:
 
 ## Usage
 
-1. **Update the meeting code** in `config.py`:
-   ```python
-   MEET_CODE = "abc-defg-hij"  # Replace with your meeting code
-   ```
-
-2. **Run the bot**:
+1. **Run the bot**:
    ```bash
    python main.py
    ```
 
+2. **Enter the Google Meet code** when prompted:
+   ```
+   Enter Google Meet code (format: xxx-xxxx-xxx):
+   > abc-defg-hij
+   ```
+
 3. **The bot will**:
+   - Validate the meeting code format
    - Join the Google Meet session
    - Mute microphone and disable camera
    - Start recording audio
@@ -164,16 +167,22 @@ The AI-generated report includes:
 - Consider using a smaller Whisper model for faster processing
 
 ### Meeting not joining automatically
-- Verify the `MEET_CODE` is correct
+- Verify the meet code format is correct (xxx-xxxx-xxx)
 - Check if you need host approval to join
 - Ensure Google account is authenticated in the browser profile
 
+### Invalid meet code error
+- Ensure the code follows the format: xxx-xxxx-xxx (e.g., abc-defg-hij)
+- All letters should be lowercase
+- Check for typos or extra spaces
+
 ## Security Notes
 
-⚠️ **Warning**: `config.py` currently contains hardcoded credentials. For production use:
-- Use environment variables for sensitive data
-- Add `config.py` to `.gitignore`
-- Never commit credentials to version control
+⚠️ **Important**: 
+- Store your `GEMINI_API_KEY` as an environment variable, never hardcode it
+- The `.gitignore` file already excludes sensitive directories like `profiles/` and `.env` files
+- Never commit credentials or API keys to version control
+- Consider adding `config.py` to `.gitignore` if you add any sensitive configuration
 
 ## Dependencies
 

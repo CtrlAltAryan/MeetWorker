@@ -1,7 +1,6 @@
 import subprocess
 from pathlib import Path
 from datetime import datetime
-from config import MEET_CODE
 
 
 class Recorder:

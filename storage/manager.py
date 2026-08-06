@@ -2,14 +2,13 @@ from pathlib import Path
 from datetime import datetime
 import json
 
-from config import MEET_CODE
-
 
 class StorageManager:
-    def __init__(self):
+    def __init__(self, meet_code: str):
+        self.meet_code = meet_code
         self.timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
 
-        self.meeting_dir = (Path("meetings") /f"{self.timestamp}_{MEET_CODE}")
+        self.meeting_dir = (Path("meetings") /f"{self.timestamp}_{self.meet_code}")
         
 
         self.meeting_dir.mkdir(parents=True, exist_ok=True)
@@ -24,7 +23,7 @@ class StorageManager:
 
     def _create_metadata(self):
         metadata = {
-            "meet_code": MEET_CODE,
+            "meet_code": self.meet_code,
             "created_at": self.timestamp,
             "audio": self.audio.name,
             "transcript": self.transcript.name,
